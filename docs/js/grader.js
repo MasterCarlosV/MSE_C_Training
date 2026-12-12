@@ -54,6 +54,89 @@ ${rows}
 }`;
     }
 
+    if (exercise.grader === "count-bits") {
+        const rows = exercise.tests.map((test) =>
+            `{ ${test.input[0]}u, ${test.expected}u }`
+        ).join(",\n");
+
+        return `${code}
+
+#include <stdio.h>
+
+int main(void)
+{
+    struct Test { unsigned int value; unsigned int expected; } tests[] = {
+${rows}
+    };
+    unsigned int count = sizeof(tests) / sizeof(tests[0]);
+    for (unsigned int i = 0; i < count; ++i) {
+        unsigned int actual = count_set_bits(tests[i].value);
+        printf("TEST %u input=[%u] expected=%u actual=%u %s\\n",
+               i + 1, tests[i].value, tests[i].expected, actual,
+               actual == tests[i].expected ? "PASS" : "FAIL");
+    }
+    return 0;
+}`;
+    }
+
+    if (exercise.grader === "sum-array") {
+        const declarations = exercise.tests.map((test, index) => {
+            const values = test.input[0];
+            const initializer = values.length > 0 ? values.join(", ") : "0";
+            return `    const int values_${index}[] = { ${initializer} };`;
+        }).join("\n");
+        const rows = exercise.tests.map((test, index) =>
+            `{ values_${index}, ${test.input[1]}u, ${test.expected} }`
+        ).join(",\n");
+
+        return `${code}
+
+#include <stdio.h>
+
+int main(void)
+{
+${declarations}
+    struct Test { const int *values; unsigned int length; int expected; } tests[] = {
+${rows}
+    };
+    unsigned int count = sizeof(tests) / sizeof(tests[0]);
+    for (unsigned int i = 0; i < count; ++i) {
+        int actual = sum_array(tests[i].values, tests[i].length);
+        printf("TEST %u input=[length:%u] expected=%d actual=%d %s\\n",
+               i + 1, tests[i].length, tests[i].expected, actual,
+               actual == tests[i].expected ? "PASS" : "FAIL");
+    }
+    return 0;
+}`;
+    }
+
+    if (exercise.grader === "timer-arr") {
+        const rows = exercise.tests.map((test) =>
+            `{ ${test.input[0]}u, ${test.input[1]}u, ${test.expected}u }`
+        ).join(",\n");
+
+        return `${code}
+
+#include <stdio.h>
+
+int main(void)
+{
+    struct Test { unsigned int timer_clock_hz; unsigned int update_frequency_hz; unsigned int expected; } tests[] = {
+${rows}
+    };
+    unsigned int count = sizeof(tests) / sizeof(tests[0]);
+    for (unsigned int i = 0; i < count; ++i) {
+        unsigned int actual = timer_compute_arr(
+            tests[i].timer_clock_hz, tests[i].update_frequency_hz);
+        printf("TEST %u input=[%u,%u] expected=%u actual=%u %s\\n",
+               i + 1, tests[i].timer_clock_hz, tests[i].update_frequency_hz,
+               tests[i].expected, actual,
+               actual == tests[i].expected ? "PASS" : "FAIL");
+    }
+    return 0;
+}`;
+    }
+
     throw new Error(`Unknown grader: ${exercise.grader}`);
 }
 

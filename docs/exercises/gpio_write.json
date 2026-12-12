@@ -1,6 +1,7 @@
 {
     "id": "gpio-write",
     "title": "GPIO Write Pin",
+    "category": "Embedded Peripherals",
     "description": "Set or clear a GPIO register bit. Use state 1 to set pin and state 0 to clear pin.",
     "starterCode": "void GPIO_WritePin(unsigned int *port, unsigned char pin, unsigned char state)\n{\n\n}",
     "grader": "gpio",

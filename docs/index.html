@@ -3,25 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
     <title>MSE C Programming Training Platform</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
 </head>
 <body>
-    <main>
-        <h1>MSE C Programming Training Platform</h1>
+    <header class="site-header">
+        <a class="brand" href="./">MSE C Programming Training Platform</a>
+        <span class="header-caption">Microcontrollers and Embedded Systems Course</span>
+    </header>
 
-        <label for="exerciseSelect">Exercise</label>
-        <select id="exerciseSelect"></select>
+    <main class="page-shell">
+        <section class="page-intro" aria-labelledby="pageTitle">
+            <h1 id="pageTitle">C Programming Training Platform</h1>
+            <p class="intro-copy">Practice C fundamentals for embedded systems.</p>
+        </section>
 
-        <h2 id="exerciseTitle"></h2>
-        <p id="description"></p>
+        <div class="workspace">
+            <aside class="exercise-card" aria-labelledby="exerciseHeading">
+                <label for="categorySelect">Topic</label>
+                <select id="categorySelect">
+                    <option value="">All topics</option>
+                </select>
 
-        <div id="editor"></div>
+                <label id="exerciseHeading" for="exerciseSelect">Exercise</label>
+                <select id="exerciseSelect"></select>
 
-        <button id="runButton" type="button">Run Tests</button>
+                <div class="exercise-details">
+                    <h2 id="exerciseTitle">Loading exercise...</h2>
+                    <p id="exerciseCategory" class="exercise-category"></p>
+                    <p id="description" class="exercise-description"></p>
+                </div>
+            </aside>
 
-        <pre id="results" aria-live="polite">Select an exercise to begin.</pre>
+            <section class="editor-card" aria-labelledby="editorHeading">
+                <div class="editor-toolbar">
+                    <h2 id="editorHeading">Solution</h2>
+                    <span class="language-tag">C</span>
+                </div>
+
+                <div id="editor" aria-label="C code editor"></div>
+
+                <div class="editor-footer">
+                    <p class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</p>
+                    <button id="runButton" type="button">
+                        Run tests
+                    </button>
+                </div>
+
+                <section class="results-card" aria-labelledby="resultsHeading">
+                    <div class="results-heading">
+                        <span class="results-indicator" aria-hidden="true"></span>
+                        <h2 id="resultsHeading">Test results</h2>
+                    </div>
+                    <pre id="results" aria-live="polite">Select an exercise to begin.</pre>
+                </section>
+            </section>
+        </div>
     </main>
 
     <script src="js/exercises.js"></script>

@@ -1,6 +1,9 @@
 const exerciseFiles = [
     "exercises/max.json",
-    "exercises/gpio_write.json"
+    "exercises/count_bits.json",
+    "exercises/sum_array.json",
+    "exercises/gpio_write.json",
+    "exercises/timer_arr.json"
 ];
 
 async function loadExercise(path) {

@@ -1,0 +1,15 @@
+{
+    "id": "count-bits",
+    "title": "Count Set Bits",
+    "category": "Bit Manipulation",
+    "description": "Count how many bits are set to 1 in an unsigned 32-bit value.",
+    "starterCode": "unsigned int count_set_bits(unsigned int value)\n{\n    return 0;\n}",
+    "grader": "count-bits",
+    "tests": [
+        { "input": [0], "expected": 0 },
+        { "input": [1], "expected": 1 },
+        { "input": [15], "expected": 4 },
+        { "input": [256], "expected": 1 },
+        { "input": [4294967295], "expected": 32 }
+    ]
+}

@@ -1,5 +1,6 @@
 let editor;
 let currentExercise;
+let exerciseCatalog = [];
 
 require.config({
     paths: {
@@ -7,12 +8,12 @@ require.config({
     }
 });
 
-async function selectExercise(index) {
+function selectExercise(exercise) {
     const exerciseSelect = document.getElementById("exerciseSelect");
-    const exercise = await loadExercise(exerciseFiles[index]);
 
     currentExercise = exercise;
     document.getElementById("exerciseTitle").textContent = exercise.title;
+    document.getElementById("exerciseCategory").textContent = exercise.category;
     document.getElementById("description").textContent = exercise.description;
     document.getElementById("results").textContent =
         localStorage.getItem(`exercise:${exercise.id}`) === "passed"
@@ -20,7 +21,28 @@ async function selectExercise(index) {
             : "Ready";
 
     editor.setValue(exercise.starterCode);
-    exerciseSelect.value = String(index);
+    exerciseSelect.value = exercise.id;
+}
+
+function updateExerciseOptions() {
+    const categorySelect = document.getElementById("categorySelect");
+    const exerciseSelect = document.getElementById("exerciseSelect");
+    const category = categorySelect.value;
+    const visibleExercises = exerciseCatalog.filter((exercise) =>
+        !category || exercise.category === category
+    );
+
+    exerciseSelect.options.length = 0;
+    visibleExercises.forEach((exercise) => {
+        const option = document.createElement("option");
+        option.value = exercise.id;
+        option.textContent = exercise.title;
+        exerciseSelect.appendChild(option);
+    });
+
+    if (visibleExercises.length > 0) {
+        selectExercise(visibleExercises[0]);
+    }
 }
 
 function formatResults(testResults) {
@@ -80,24 +102,41 @@ require(["vs/editor/editor.main"], async function () {
         minimap: { enabled: false },
         tabSize: 4
     });
+    editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, runTests);
 
+    const categorySelect = document.getElementById("categorySelect");
     const exerciseSelect = document.getElementById("exerciseSelect");
 
-    exerciseFiles.forEach((path, index) => {
-        const option = document.createElement("option");
-        option.value = String(index);
-        option.textContent = path.split("/").pop().replace(".json", "");
-        exerciseSelect.appendChild(option);
+    exerciseSelect.addEventListener("change", (event) => {
+        const exercise = exerciseCatalog.find((item) =>
+            item.id === event.target.value
+        );
+        if (exercise) {
+            selectExercise(exercise);
+        }
     });
-
-    exerciseSelect.addEventListener("change", async (event) => {
-        await selectExercise(Number(event.target.value));
-    });
+    categorySelect.addEventListener("change", updateExerciseOptions);
 
     document.getElementById("runButton").addEventListener("click", runTests);
 
     try {
-        await selectExercise(0);
+        exerciseCatalog = await Promise.all(
+            exerciseFiles.map((path) => loadExercise(path))
+        );
+        if (exerciseCatalog.some((exercise) => !exercise.category)) {
+            throw new Error("Every exercise must have a category");
+        }
+
+        const categories = [...new Set(
+            exerciseCatalog.map((exercise) => exercise.category)
+        )];
+        categories.forEach((category) => {
+            const option = document.createElement("option");
+            option.value = category;
+            option.textContent = category;
+            categorySelect.appendChild(option);
+        });
+        updateExerciseOptions();
     } catch (error) {
         document.getElementById("results").textContent =
             `Loading error: ${error.message}`;

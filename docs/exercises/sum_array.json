@@ -1,0 +1,14 @@
+{
+    "id": "sum-array",
+    "title": "Sum an Array",
+    "category": "Arrays & Pointers",
+    "description": "Return the sum of an integer array. The length may be zero.",
+    "starterCode": "int sum_array(const int *values, unsigned int length)\n{\n    return 0;\n}",
+    "grader": "sum-array",
+    "tests": [
+        { "input": [[1, 2, 3], 3], "expected": 6 },
+        { "input": [[-2, 5, -1], 3], "expected": 2 },
+        { "input": [[], 0], "expected": 0 },
+        { "input": [[8], 1], "expected": 8 }
+    ]
+}

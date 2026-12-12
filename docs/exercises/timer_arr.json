@@ -1,0 +1,14 @@
+{
+    "id": "timer-arr",
+    "title": "Timer Auto-Reload",
+    "category": "Embedded Peripherals",
+    "description": "Calculate a timer's auto-reload value for a non-zero update frequency that divides the timer clock evenly. ARR = (timer clock / update frequency) - 1.",
+    "starterCode": "unsigned int timer_compute_arr(unsigned int timer_clock_hz, unsigned int update_frequency_hz)\n{\n    return 0;\n}",
+    "grader": "timer-arr",
+    "tests": [
+        { "input": [1000000, 1000], "expected": 999 },
+        { "input": [48000000, 10000], "expected": 4799 },
+        { "input": [84000000, 50], "expected": 1679999 },
+        { "input": [1000000, 1], "expected": 999999 }
+    ]
+}
