@@ -22,7 +22,16 @@ A browser-based practice platform for learning C fundamentals and embedded-syste
 
 ## Run locally
 
-Python 3 is sufficient to serve the static site; a local C compiler is not required.
+### Requirements
+
+- A current version of Microsoft Edge, Google Chrome, Firefox, or Safari.
+- JavaScript, WebAssembly, Web Workers, and browser local storage enabled.
+- An internet connection to load Monaco Editor from its CDN and download the bundled WebAssembly compiler assets (approximately 58 MB).
+- A local HTTP server for development, or an HTTPS static host such as GitHub Pages. Opening `docs/index.html` directly as a `file://` URL will not work because the app fetches exercise data and starts a Web Worker.
+
+No local C compiler, backend server, or special hardware is required.
+
+### Start the local server
 
 From the repository root, run:
 
@@ -30,7 +39,7 @@ From the repository root, run:
 python -m http.server 8000 --directory docs
 ```
 
-Then open [http://localhost:8000](http://localhost:8000) in a modern browser. The browser needs WebAssembly and Web Worker support. An internet connection is required to load Monaco Editor from its CDN.
+Then open [http://localhost:8000](http://localhost:8000).
 
 ## Deploy with GitHub Pages
 
@@ -41,6 +50,8 @@ Then open [http://localhost:8000](http://localhost:8000) in a modern browser. Th
 5. After deployment, open the Pages URL shown in the repository settings.
 
 The WebAssembly compiler assets are approximately 58 MB in total. Keep these files and the license notices in the repository; the deployed page loads them from `docs/wasm/`.
+
+If a deployment still shows an older design, wait for the Pages deployment to finish, then hard-refresh the page (`Ctrl+F5` on Windows/Linux or `Cmd+Shift+R` on macOS).
 
 ## Adding an exercise
 
