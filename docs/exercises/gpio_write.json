@@ -1,0 +1,13 @@
+{
+    "id": "gpio-write",
+    "title": "GPIO Write Pin",
+    "description": "Set or clear a GPIO register bit. Use state 1 to set pin and state 0 to clear pin.",
+    "starterCode": "void GPIO_WritePin(unsigned int *port, unsigned char pin, unsigned char state)\n{\n\n}",
+    "grader": "gpio",
+    "tests": [
+        { "input": [0, 3, 1], "expected": 8 },
+        { "input": [15, 1, 0], "expected": 13 },
+        { "input": [0, 0, 0], "expected": 0 },
+        { "input": [255, 7, 1], "expected": 255 }
+    ]
+}

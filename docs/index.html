@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSE C Programming Training Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+</head>
+<body>
+    <main>
+        <h1>MSE C Programming Training Platform</h1>
+
+        <label for="exerciseSelect">Exercise</label>
+        <select id="exerciseSelect"></select>
+
+        <h2 id="exerciseTitle"></h2>
+        <p id="description"></p>
+
+        <div id="editor"></div>
+
+        <button id="runButton" type="button">Run Tests</button>
+
+        <pre id="results" aria-live="polite">Select an exercise to begin.</pre>
+    </main>
+
+    <script src="js/exercises.js"></script>
+    <script src="js/grader.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

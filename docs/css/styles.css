@@ -1,0 +1,65 @@
+:root {
+    color-scheme: dark;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #111827;
+    color: #e5e7eb;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+select,
+button {
+    padding: 10px;
+    border: 1px solid #4b5563;
+    border-radius: 6px;
+}
+
+select {
+    width: 100%;
+    max-width: 500px;
+    background: #1f2937;
+    color: #fff;
+}
+
+button {
+    margin-top: 10px;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#editor {
+    height: 400px;
+    border: 1px solid #374151;
+}
+
+#results {
+    min-height: 40px;
+    margin-top: 12px;
+    padding: 15px;
+    overflow-wrap: anywhere;
+    background: #1f2937;
+    border-radius: 6px;
+}
+
+.passed {
+    color: #86efac;
+}
+
+.failed {
+    color: #fca5a5;
+}
