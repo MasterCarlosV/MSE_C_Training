@@ -1,0 +1,139 @@
+[
+    {
+        "id": "array-maximum",
+        "title": "Maximum in an Array",
+        "category": "Arrays & Pointers",
+        "difficulty": "Beginner",
+        "description": "Return the largest value in a non-empty integer array.",
+        "starterCode": "int array_max(const int *values, unsigned int length)\n{\n    return 0;\n}",
+        "grader": "array-max",
+        "tests": [
+            { "input": [[3, 9, -2]], "expected": 9 },
+            { "input": [[-8, -3, -11]], "expected": -3 },
+            { "input": [[5]], "expected": 5 }
+        ]
+    },
+    {
+        "id": "reverse-array",
+        "title": "Reverse an Array In Place",
+        "category": "Arrays & Pointers",
+        "difficulty": "Beginner",
+        "description": "Reverse the elements of an integer array in place.",
+        "starterCode": "void reverse_array(int *values, unsigned int length)\n{\n\n}",
+        "grader": "array-reverse",
+        "tests": [
+            { "input": [1, 2, 3, 4], "expected": [4, 3, 2, 1] },
+            { "input": [-2, 7, 0], "expected": [0, 7, -2] },
+            { "input": [9], "expected": [9] },
+            { "input": [], "expected": [] }
+        ]
+    },
+    {
+        "id": "find-array-value",
+        "title": "Find a Value in an Array",
+        "category": "Arrays & Pointers",
+        "difficulty": "Beginner",
+        "description": "Return the first index containing target, or -1 if it is not present.",
+        "starterCode": "int array_find(const int *values, unsigned int length, int target)\n{\n    return -1;\n}",
+        "grader": "array-find",
+        "tests": [
+            { "input": [[4, 8, 2, 8], 8], "expected": 1 },
+            { "input": [[4, 8, 2], 7], "expected": -1 },
+            { "input": [[5], 5], "expected": 0 },
+            { "input": [[], 3], "expected": -1 }
+        ]
+    },
+    {
+        "id": "count-array-value",
+        "title": "Count a Value in an Array",
+        "category": "Arrays & Pointers",
+        "difficulty": "Intermediate",
+        "description": "Count how many times target appears in an integer array.",
+        "starterCode": "unsigned int array_count(const int *values, unsigned int length, int target)\n{\n    return 0;\n}",
+        "grader": "array-count",
+        "tests": [
+            { "input": [[4, 8, 2, 8], 8], "expected": 2 },
+            { "input": [[1, 1, 1], 1], "expected": 3 },
+            { "input": [[1, 2, 3], 9], "expected": 0 },
+            { "input": [[], 0], "expected": 0 }
+        ]
+    },
+    {
+        "id": "swap-integers",
+        "title": "Swap Two Integers",
+        "category": "Arrays & Pointers",
+        "difficulty": "Beginner",
+        "description": "Swap two integers using their pointers.",
+        "starterCode": "void swap_integers(int *a, int *b)\n{\n\n}",
+        "grader": "swap-integers",
+        "tests": [
+            { "input": [3, 9], "expected": [9, 3] },
+            { "input": [-2, 5], "expected": [5, -2] },
+            { "input": [7, 7], "expected": [7, 7] }
+        ]
+    },
+    {
+        "id": "string-length",
+        "title": "String Length",
+        "category": "Arrays & Pointers",
+        "difficulty": "Beginner",
+        "description": "Return the number of characters before the null terminator.",
+        "starterCode": "unsigned int string_length(const char *text)\n{\n    return 0;\n}",
+        "grader": "string-length",
+        "tests": [
+            { "input": "", "expected": 0 },
+            { "input": "C", "expected": 1 },
+            { "input": "embedded", "expected": 8 },
+            { "input": "C language", "expected": 10 }
+        ]
+    },
+    {
+        "id": "string-compare",
+        "title": "Compare Two Strings",
+        "category": "Arrays & Pointers",
+        "difficulty": "Intermediate",
+        "description": "Return -1 when left is lexicographically smaller, 0 when equal, and 1 when greater.",
+        "starterCode": "int string_compare(const char *left, const char *right)\n{\n    return 0;\n}",
+        "grader": "string-compare",
+        "tests": [
+            { "input": ["abc", "abc"], "expected": 0 },
+            { "input": ["abc", "abd"], "expected": -1 },
+            { "input": ["abe", "abd"], "expected": 1 },
+            { "input": ["", "a"], "expected": -1 }
+        ]
+    },
+    {
+        "id": "my-atoi",
+        "title": "Parse a Decimal Integer (atoi)",
+        "category": "Arrays & Pointers",
+        "difficulty": "Intermediate",
+        "description": "Implement decimal parsing: skip leading ASCII whitespace, accept an optional sign, read digits until the first non-digit, and return zero if no digits are found. Inputs stay within int range.",
+        "starterCode": "int my_atoi(const char *text)\n{\n    return 0;\n}",
+        "grader": "my-atoi",
+        "tests": [
+            { "input": "0", "expected": 0 },
+            { "input": "123", "expected": 123 },
+            { "input": "  -42", "expected": -42 },
+            { "input": "+17tail", "expected": 17 },
+            { "input": "9x8", "expected": 9 },
+            { "input": "words", "expected": 0 },
+            { "input": "   ", "expected": 0 }
+        ]
+    },
+    {
+        "id": "my-itoa",
+        "title": "Format a Decimal Integer (itoa)",
+        "category": "Arrays & Pointers",
+        "difficulty": "Intermediate",
+        "description": "Write a signed decimal integer to a bounded buffer. Return 1 on success. If capacity is too small, return 0 and leave an empty string when capacity is non-zero. A zero capacity must not modify the buffer.",
+        "starterCode": "int my_itoa(int value, char *buffer, unsigned int capacity)\n{\n    return 0;\n}",
+        "grader": "my-itoa",
+        "tests": [
+            { "input": [0, 2], "expected": "0", "success": true },
+            { "input": [12345, 6], "expected": "12345", "success": true },
+            { "input": [-42, 4], "expected": "-42", "success": true },
+            { "input": [100, 3], "expected": "", "success": false },
+            { "input": [0, 0], "expected": "", "success": false }
+        ]
+    }
+]

@@ -13,7 +13,8 @@ function selectExercise(exercise) {
 
     currentExercise = exercise;
     document.getElementById("exerciseTitle").textContent = exercise.title;
-    document.getElementById("exerciseCategory").textContent = exercise.category;
+    document.getElementById("exerciseCategory").textContent =
+        `${exercise.category} · ${exercise.difficulty}`;
     document.getElementById("description").textContent = exercise.description;
     document.getElementById("results").textContent =
         localStorage.getItem(`exercise:${exercise.id}`) === "passed"
@@ -120,9 +121,9 @@ require(["vs/editor/editor.main"], async function () {
     document.getElementById("runButton").addEventListener("click", runTests);
 
     try {
-        exerciseCatalog = await Promise.all(
+        exerciseCatalog = (await Promise.all(
             exerciseFiles.map((path) => loadExercise(path))
-        );
+        )).flat();
         if (exerciseCatalog.some((exercise) => !exercise.category)) {
             throw new Error("Every exercise must have a category");
         }

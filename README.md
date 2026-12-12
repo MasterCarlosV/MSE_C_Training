@@ -15,10 +15,12 @@ A browser-based practice platform for learning C fundamentals and embedded-syste
 
 | Topic | Exercises |
 | --- | --- |
-| C Basics | Maximum Value |
-| Bit Manipulation | Count Set Bits |
-| Arrays & Pointers | Sum an Array |
-| Embedded Peripherals | GPIO Write Pin, Timer Auto-Reload |
+| C Basics | Maximum, minimum, absolute value, clamp, even-number check, factorial, Fibonacci, greatest common divisor, prime check, decimal digit count |
+| Bit Manipulation | Count set bits, set/clear/toggle/read a bit, reverse/rotate 8 bits, power-of-two check, extract a bit field, count trailing zeros |
+| Arrays & Pointers | Sum/max/reverse/find/count array values, swap integers, string length/compare, decimal `my_atoi` and `my_itoa` |
+| Embedded Peripherals | GPIO write/read/toggle/mask, timer auto-reload/prescaler, PWM compare, SysTick reload, ADC conversion, UART baud divisor |
+
+There are currently 10 exercises in each topic, with beginner and intermediate challenges.
 
 ## Run locally
 
@@ -55,10 +57,10 @@ If a deployment still shows an older design, wait for the Pages deployment to fi
 
 ## Adding an exercise
 
-1. Add an exercise JSON file under `docs/exercises/`. Include an `id`, `title`, `category`, `description`, `starterCode`, `grader`, and `tests`.
-2. Add its path to `exerciseFiles` in `docs/js/exercises.js`.
-3. Add a matching C test harness for its `grader` in `docs/js/grader.js`.
-4. Run the site locally and verify the exercise with both a passing solution and an intentionally incorrect solution.
+1. Add the exercise object to the appropriate topic collection in `docs/exercises/`. Include an `id`, `title`, `category`, `difficulty`, `description`, `starterCode`, `grader`, and `tests`.
+2. Scalar-returning functions can use the `scalar` grader with `function`, `returnType`, and `parameterTypes`. For other behaviors, use or add a matching C harness in `docs/js/grader.js`.
+3. If you create a new exercise collection file, add its path to `exerciseFiles` in `docs/js/exercises.js`.
+4. Run the site locally and verify the exercise with a passing solution and an intentionally incorrect solution.
 
 ## Grading and project limitations
 

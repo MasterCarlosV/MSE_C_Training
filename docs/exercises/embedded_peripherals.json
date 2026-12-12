@@ -1,0 +1,140 @@
+[
+    {
+        "id": "gpio-read-pin",
+        "title": "GPIO Read Pin",
+        "category": "Embedded Peripherals",
+        "difficulty": "Beginner",
+        "description": "Return 1 if the selected GPIO pin is high and 0 otherwise.",
+        "starterCode": "unsigned int GPIO_ReadPin(unsigned int port, unsigned int pin)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "GPIO_ReadPin",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [8, 3], "expected": 1 },
+            { "input": [13, 1], "expected": 0 },
+            { "input": [2147483648, 31], "expected": 1 }
+        ]
+    },
+    {
+        "id": "gpio-toggle-pin",
+        "title": "GPIO Toggle Pin",
+        "category": "Embedded Peripherals",
+        "difficulty": "Beginner",
+        "description": "Return a GPIO port value with the selected pin toggled.",
+        "starterCode": "unsigned int GPIO_TogglePin(unsigned int port, unsigned int pin)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "GPIO_TogglePin",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [8, 3], "expected": 0 },
+            { "input": [0, 4], "expected": 16 },
+            { "input": [255, 7], "expected": 127 }
+        ]
+    },
+    {
+        "id": "gpio-pin-mask",
+        "title": "Create a GPIO Pin Mask",
+        "category": "Embedded Peripherals",
+        "difficulty": "Beginner",
+        "description": "Return a 32-bit mask with only the selected pin set.",
+        "starterCode": "unsigned int GPIO_PinMask(unsigned int pin)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "GPIO_PinMask",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int"],
+        "tests": [
+            { "input": [0], "expected": 1 },
+            { "input": [3], "expected": 8 },
+            { "input": [31], "expected": 2147483648 }
+        ]
+    },
+    {
+        "id": "timer-prescaler",
+        "title": "Timer Prescaler",
+        "category": "Embedded Peripherals",
+        "difficulty": "Intermediate",
+        "description": "Return the timer prescaler register value (clock / counter frequency - 1). Test frequencies divide the timer clock exactly.",
+        "starterCode": "unsigned int timer_compute_prescaler(unsigned int timer_clock_hz, unsigned int counter_frequency_hz)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "timer_compute_prescaler",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [84000000, 1000000], "expected": 83 },
+            { "input": [48000000, 1000000], "expected": 47 },
+            { "input": [16000000, 16000000], "expected": 0 }
+        ]
+    },
+    {
+        "id": "pwm-compare",
+        "title": "PWM Compare Value",
+        "category": "Embedded Peripherals",
+        "difficulty": "Intermediate",
+        "description": "Calculate the PWM compare value as ((ARR + 1) * duty percent) / 100. Duty is from 0 to 100.",
+        "starterCode": "unsigned int pwm_compute_compare(unsigned int auto_reload, unsigned int duty_percent)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "pwm_compute_compare",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [999, 25], "expected": 250 },
+            { "input": [99, 50], "expected": 50 },
+            { "input": [999, 100], "expected": 1000 },
+            { "input": [999, 0], "expected": 0 }
+        ]
+    },
+    {
+        "id": "systick-reload",
+        "title": "SysTick Reload Value",
+        "category": "Embedded Peripherals",
+        "difficulty": "Intermediate",
+        "description": "Calculate the SysTick reload value as core clock / tick frequency - 1. Test frequencies divide the core clock exactly.",
+        "starterCode": "unsigned int systick_compute_reload(unsigned int core_clock_hz, unsigned int tick_frequency_hz)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "systick_compute_reload",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [48000000, 1000], "expected": 47999 },
+            { "input": [72000000, 1000], "expected": 71999 },
+            { "input": [16000000, 1000000], "expected": 15 }
+        ]
+    },
+    {
+        "id": "adc-to-millivolts",
+        "title": "ADC Value to Millivolts",
+        "category": "Embedded Peripherals",
+        "difficulty": "Intermediate",
+        "description": "Convert an ADC reading to millivolts using integer arithmetic: raw * reference millivolts / maximum ADC count.",
+        "starterCode": "unsigned int adc_raw_to_millivolts(unsigned int raw, unsigned int reference_mv, unsigned int max_count)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "adc_raw_to_millivolts",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [0, 3300, 4095], "expected": 0 },
+            { "input": [2048, 3300, 4095], "expected": 1650 },
+            { "input": [4095, 3300, 4095], "expected": 3300 },
+            { "input": [1023, 5000, 1023], "expected": 5000 }
+        ]
+    },
+    {
+        "id": "uart-baud-divisor",
+        "title": "UART Baud Divisor",
+        "category": "Embedded Peripherals",
+        "difficulty": "Intermediate",
+        "description": "For this simplified exercise, calculate the UART baud register as peripheral clock / baud rate using integer division.",
+        "starterCode": "unsigned int uart_compute_brr(unsigned int peripheral_clock_hz, unsigned int baud_hz)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "uart_compute_brr",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [48000000, 115200], "expected": 416 },
+            { "input": [16000000, 9600], "expected": 1666 },
+            { "input": [8000000, 1000000], "expected": 8 }
+        ]
+    }
+]

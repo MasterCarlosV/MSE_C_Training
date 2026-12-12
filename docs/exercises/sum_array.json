@@ -2,6 +2,7 @@
     "id": "sum-array",
     "title": "Sum an Array",
     "category": "Arrays & Pointers",
+    "difficulty": "Beginner",
     "description": "Return the sum of an integer array. The length may be zero.",
     "starterCode": "int sum_array(const int *values, unsigned int length)\n{\n    return 0;\n}",
     "grader": "sum-array",

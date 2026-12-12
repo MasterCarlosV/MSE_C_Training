@@ -1,0 +1,162 @@
+[
+    {
+        "id": "minimum-value",
+        "title": "Minimum Value",
+        "category": "C Basics",
+        "difficulty": "Beginner",
+        "description": "Return the smaller of two integers.",
+        "starterCode": "int min_int(int a, int b)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "min_int",
+        "returnType": "int",
+        "parameterTypes": ["int", "int"],
+        "tests": [
+            { "input": [-2, 3], "expected": -2 },
+            { "input": [10, 4], "expected": 4 },
+            { "input": [5, 5], "expected": 5 }
+        ]
+    },
+    {
+        "id": "absolute-value",
+        "title": "Absolute Value",
+        "category": "C Basics",
+        "difficulty": "Beginner",
+        "description": "Return the non-negative magnitude of an integer. Inputs will not be INT_MIN.",
+        "starterCode": "int absolute_value(int value)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "absolute_value",
+        "returnType": "int",
+        "parameterTypes": ["int"],
+        "tests": [
+            { "input": [0], "expected": 0 },
+            { "input": [-7], "expected": 7 },
+            { "input": [42], "expected": 42 }
+        ]
+    },
+    {
+        "id": "clamp-value",
+        "title": "Clamp a Value",
+        "category": "C Basics",
+        "difficulty": "Beginner",
+        "description": "Limit a value to the inclusive range [minimum, maximum].",
+        "starterCode": "int clamp_int(int value, int minimum, int maximum)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "clamp_int",
+        "returnType": "int",
+        "parameterTypes": ["int", "int", "int"],
+        "tests": [
+            { "input": [10, 0, 5], "expected": 5 },
+            { "input": [-2, 0, 5], "expected": 0 },
+            { "input": [3, 0, 5], "expected": 3 },
+            { "input": [5, 5, 5], "expected": 5 }
+        ]
+    },
+    {
+        "id": "is-even",
+        "title": "Check for an Even Number",
+        "category": "C Basics",
+        "difficulty": "Beginner",
+        "description": "Return 1 if the integer is even and 0 otherwise.",
+        "starterCode": "int is_even(int value)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "is_even",
+        "returnType": "int",
+        "parameterTypes": ["int"],
+        "tests": [
+            { "input": [-4], "expected": 1 },
+            { "input": [0], "expected": 1 },
+            { "input": [7], "expected": 0 }
+        ]
+    },
+    {
+        "id": "factorial",
+        "title": "Factorial",
+        "category": "C Basics",
+        "difficulty": "Intermediate",
+        "description": "Calculate n! for an unsigned input from 0 through 12.",
+        "starterCode": "unsigned int factorial(unsigned int n)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "factorial",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int"],
+        "tests": [
+            { "input": [0], "expected": 1 },
+            { "input": [5], "expected": 120 },
+            { "input": [10], "expected": 3628800 },
+            { "input": [12], "expected": 479001600 }
+        ]
+    },
+    {
+        "id": "fibonacci",
+        "title": "Fibonacci Number",
+        "category": "C Basics",
+        "difficulty": "Intermediate",
+        "description": "Return the nth Fibonacci number, with F(0) = 0 and F(1) = 1. Tests use n from 0 through 20.",
+        "starterCode": "unsigned int fibonacci(unsigned int n)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "fibonacci",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int"],
+        "tests": [
+            { "input": [0], "expected": 0 },
+            { "input": [1], "expected": 1 },
+            { "input": [10], "expected": 55 },
+            { "input": [20], "expected": 6765 }
+        ]
+    },
+    {
+        "id": "greatest-common-divisor",
+        "title": "Greatest Common Divisor",
+        "category": "C Basics",
+        "difficulty": "Intermediate",
+        "description": "Return the greatest common divisor of two non-negative integers.",
+        "starterCode": "unsigned int greatest_common_divisor(unsigned int a, unsigned int b)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "greatest_common_divisor",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [54, 24], "expected": 6 },
+            { "input": [17, 13], "expected": 1 },
+            { "input": [0, 5], "expected": 5 },
+            { "input": [21, 0], "expected": 21 }
+        ]
+    },
+    {
+        "id": "is-prime",
+        "title": "Prime Number Check",
+        "category": "C Basics",
+        "difficulty": "Intermediate",
+        "description": "Return 1 if the unsigned integer is prime and 0 otherwise.",
+        "starterCode": "int is_prime(unsigned int value)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "is_prime",
+        "returnType": "int",
+        "parameterTypes": ["unsigned int"],
+        "tests": [
+            { "input": [0], "expected": 0 },
+            { "input": [1], "expected": 0 },
+            { "input": [2], "expected": 1 },
+            { "input": [97], "expected": 1 },
+            { "input": [100], "expected": 0 }
+        ]
+    },
+    {
+        "id": "count-decimal-digits",
+        "title": "Count Decimal Digits",
+        "category": "C Basics",
+        "difficulty": "Intermediate",
+        "description": "Count the base-10 digits in an integer. Zero has one digit; the minus sign is not counted. Inputs exclude INT_MIN.",
+        "starterCode": "unsigned int count_decimal_digits(int value)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "count_decimal_digits",
+        "returnType": "unsigned int",
+        "parameterTypes": ["int"],
+        "tests": [
+            { "input": [0], "expected": 1 },
+            { "input": [7], "expected": 1 },
+            { "input": [12345], "expected": 5 },
+            { "input": [-1200], "expected": 4 }
+        ]
+    }
+]

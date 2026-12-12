@@ -3,7 +3,11 @@ const exerciseFiles = [
     "exercises/count_bits.json",
     "exercises/sum_array.json",
     "exercises/gpio_write.json",
-    "exercises/timer_arr.json"
+    "exercises/timer_arr.json",
+    "exercises/c_basics.json",
+    "exercises/bit_manipulation.json",
+    "exercises/arrays_pointers.json",
+    "exercises/embedded_peripherals.json"
 ];
 
 async function loadExercise(path) {
@@ -13,5 +17,6 @@ async function loadExercise(path) {
         throw new Error(`Could not load ${path}: ${response.status}`);
     }
 
-    return response.json();
+    const data = await response.json();
+    return Array.isArray(data) ? data : [data];
 }

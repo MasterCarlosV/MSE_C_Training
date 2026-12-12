@@ -1,0 +1,161 @@
+[
+    {
+        "id": "set-bit",
+        "title": "Set a Bit",
+        "category": "Bit Manipulation",
+        "difficulty": "Beginner",
+        "description": "Return value with the bit at position pin set. Pin is from 0 to 31.",
+        "starterCode": "unsigned int set_bit(unsigned int value, unsigned int pin)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "set_bit",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [0, 3], "expected": 8 },
+            { "input": [8, 2], "expected": 12 },
+            { "input": [0, 31], "expected": 2147483648 }
+        ]
+    },
+    {
+        "id": "clear-bit",
+        "title": "Clear a Bit",
+        "category": "Bit Manipulation",
+        "difficulty": "Beginner",
+        "description": "Return value with the bit at position pin cleared. Pin is from 0 to 31.",
+        "starterCode": "unsigned int clear_bit(unsigned int value, unsigned int pin)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "clear_bit",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [15, 1], "expected": 13 },
+            { "input": [255, 7], "expected": 127 },
+            { "input": [0, 3], "expected": 0 }
+        ]
+    },
+    {
+        "id": "toggle-bit",
+        "title": "Toggle a Bit",
+        "category": "Bit Manipulation",
+        "difficulty": "Beginner",
+        "description": "Return value with the bit at position pin inverted.",
+        "starterCode": "unsigned int toggle_bit(unsigned int value, unsigned int pin)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "toggle_bit",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [8, 3], "expected": 0 },
+            { "input": [0, 4], "expected": 16 },
+            { "input": [255, 7], "expected": 127 }
+        ]
+    },
+    {
+        "id": "read-bit",
+        "title": "Read a Bit",
+        "category": "Bit Manipulation",
+        "difficulty": "Beginner",
+        "description": "Return 1 if the bit at position pin is set and 0 otherwise.",
+        "starterCode": "int is_bit_set(unsigned int value, unsigned int pin)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "is_bit_set",
+        "returnType": "int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [8, 3], "expected": 1 },
+            { "input": [10, 1], "expected": 1 },
+            { "input": [5, 1], "expected": 0 }
+        ]
+    },
+    {
+        "id": "reverse-bits-8",
+        "title": "Reverse 8 Bits",
+        "category": "Bit Manipulation",
+        "difficulty": "Intermediate",
+        "description": "Reverse the order of the lowest eight bits and return the resulting byte value.",
+        "starterCode": "unsigned int reverse_bits8(unsigned int value)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "reverse_bits8",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int"],
+        "tests": [
+            { "input": [0], "expected": 0 },
+            { "input": [1], "expected": 128 },
+            { "input": [150], "expected": 105 },
+            { "input": [255], "expected": 255 }
+        ]
+    },
+    {
+        "id": "rotate-bits-8",
+        "title": "Rotate an 8-Bit Value",
+        "category": "Bit Manipulation",
+        "difficulty": "Intermediate",
+        "description": "Rotate the lowest eight bits left by count positions. Count may be greater than 7.",
+        "starterCode": "unsigned int rotate_left8(unsigned int value, unsigned int count)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "rotate_left8",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [1, 1], "expected": 2 },
+            { "input": [129, 1], "expected": 3 },
+            { "input": [240, 4], "expected": 15 },
+            { "input": [1, 9], "expected": 2 }
+        ]
+    },
+    {
+        "id": "is-power-of-two",
+        "title": "Power of Two Check",
+        "category": "Bit Manipulation",
+        "difficulty": "Intermediate",
+        "description": "Return 1 if value is a power of two and 0 otherwise. Zero is not a power of two.",
+        "starterCode": "int is_power_of_two(unsigned int value)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "is_power_of_two",
+        "returnType": "int",
+        "parameterTypes": ["unsigned int"],
+        "tests": [
+            { "input": [0], "expected": 0 },
+            { "input": [1], "expected": 1 },
+            { "input": [8], "expected": 1 },
+            { "input": [10], "expected": 0 },
+            { "input": [2147483648], "expected": 1 }
+        ]
+    },
+    {
+        "id": "extract-bit-field",
+        "title": "Extract a Bit Field",
+        "category": "Bit Manipulation",
+        "difficulty": "Intermediate",
+        "description": "Extract width bits starting at lsb and return them right-aligned. Inputs always describe a valid field within 32 bits.",
+        "starterCode": "unsigned int extract_bits(unsigned int value, unsigned int lsb, unsigned int width)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "extract_bits",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int", "unsigned int", "unsigned int"],
+        "tests": [
+            { "input": [180, 2, 3], "expected": 5 },
+            { "input": [255, 4, 4], "expected": 15 },
+            { "input": [4294967295, 0, 32], "expected": 4294967295 }
+        ]
+    },
+    {
+        "id": "count-trailing-zeros",
+        "title": "Count Trailing Zeros",
+        "category": "Bit Manipulation",
+        "difficulty": "Intermediate",
+        "description": "Count consecutive zero bits from the least-significant end. By definition, the result for zero is 32.",
+        "starterCode": "unsigned int count_trailing_zeros(unsigned int value)\n{\n    return 0;\n}",
+        "grader": "scalar",
+        "function": "count_trailing_zeros",
+        "returnType": "unsigned int",
+        "parameterTypes": ["unsigned int"],
+        "tests": [
+            { "input": [0], "expected": 32 },
+            { "input": [1], "expected": 0 },
+            { "input": [8], "expected": 3 },
+            { "input": [40], "expected": 3 },
+            { "input": [2147483648], "expected": 31 }
+        ]
+    }
+]

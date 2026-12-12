@@ -2,6 +2,7 @@
     "id": "count-bits",
     "title": "Count Set Bits",
     "category": "Bit Manipulation",
+    "difficulty": "Beginner",
     "description": "Count how many bits are set to 1 in an unsigned 32-bit value.",
     "starterCode": "unsigned int count_set_bits(unsigned int value)\n{\n    return 0;\n}",
     "grader": "count-bits",
